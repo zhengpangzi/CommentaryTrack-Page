@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CommentaryTrack research project page">
+  <meta name="citation_title" content="CommentaryTrack: A Benchmark for Target Switching in Streaming Commentary-Guided Object Tracking">
+  <!-- Add author, publication, canonical URL, and social preview tags here. -->
+  <title>CommentaryTrack</title>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/scaffold.css">
+  <script defer src="particles.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body id="top">
+  <div id="particles-js" aria-hidden="true"></div>
+  <a class="scroll-to-top scaffold-top" href="#top" aria-label="Back to top" title="Back to top">
+    <span aria-hidden="true"></span>
+  </a>
+
+  <main id="main-content">
+    <nav class="toc-sidebar" id="toc-sidebar" aria-label="Page contents">
+      <div class="toc-header">Contents</div>
+      <ul class="toc-list">
+      <li><a href="#section-abstract" class="toc-link" data-section="section-abstract">Abstract</a></li>
+      <li><a href="#section-dataset" class="toc-link" data-section="section-dataset">Dataset</a></li>
+      <li><a href="#section-method" class="toc-link" data-section="section-method">Method</a></li>
+      <li><a href="#section-results" class="toc-link" data-section="section-results">Visualization Results</a></li>
+      </ul>
+      <div class="toc-progress" aria-hidden="true"><div class="toc-progress-bar" id="toc-progress-bar"></div></div>
+    </nav>
+
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 id="project-title" class="title is-2 publication-title">
+                <span class="title-highlight">CommentaryTrack</span>:
+                A Benchmark for Target Switching in Streaming Commentary-Guided Object Tracking
+              </h1>
+
+              <div class="project-byline">
+                <!-- Replace these sample author names and match each superscript to an institution below. -->
+                <div class="publication-authors author-names">
+                  <span class="author-block author-name">First Author<sup>1</sup></span>
+                  <span class="author-block author-name">Second Author<sup>1</sup></span>
+                  <span class="author-block author-name">Third Author<sup>2</sup></span>
+                </div>
+                <div class="publication-authors author-institutions">
+                  <span class="author-block"><sup>1</sup>Institution One</span>
+                  <span class="author-block"><sup>2</sup>Institution Two</span>
+                </div>
+
+                <div class="publication-links project-resource-links" aria-label="Project resources">
+                  <!-- Paper and Code icons from Font Awesome Free 5.15.1 (https://fontawesome.com/), CC BY 4.0, rasterized in white. Dataset icon from Baidu Netdisk. -->
+                  <a href="./index.html" class="external-link button is-normal is-rounded is-dark"><span class="icon is-small" aria-hidden="true"><img src="static/images/resource-icons/paper.png" width="16" height="16" alt=""></span><span>Paper</span></a>
+                  <a href="./index.html" class="external-link button is-normal is-rounded is-dark"><span class="icon is-small" aria-hidden="true"><img src="static/images/resource-icons/code.png" width="16" height="16" alt=""></span><span>Code</span></a>
+                  <a href="./index.html" class="external-link button is-normal is-rounded is-dark"><span class="icon is-small" aria-hidden="true"><img src="static/images/resource-icons/baidu-netdisk.png" width="16" height="16" alt=""></span><span>Dataset</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser" aria-label="Project teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video class="project-media" width="1920" height="1296" controls playsinline preload="metadata" aria-label="CommentaryTrack supplementary video" autoplay muted>
+            <source src="static/videos/supplement_x264.mp4" type="video/mp4">
+          </video>
+          <p class="subtitle is-6 has-text-centered mt-3">Turn on sound for the commentary. Headphones recommended.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero" id="section-abstract">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <div class="abstract-intro has-text-left">
+              <blockquote class="opening-quote">
+                <p><em>&ldquo;Drawn by the sound, they sought its player.&rdquo;</em></p>
+                <footer>&mdash; Bai Juyi, <cite>Song of the Pipa</cite></footer>
+              </blockquote>
+              <p>More than a millennium ago, the sound of a pipa led listeners to seek its player; today, the sound of live commentary guides our gaze from player to player as the game unfolds.</p>
+            </div>
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified abstract-copy">
+              <p>
+                Conventional object tracking follows predefined targets or object categories, while referring object tracking uses language to specify targets.
+                In live sports broadcasts, however, the target of interest changes as commentary references different participants, requiring trackers to determine not only what to track but also when to switch.
+                We introduce <strong>Commentary-Guided Object Tracking (CGOT)</strong>, a causal audio-visual tracking task in which target identities must be inferred and updated from streaming commentary without access to future observations.
+                To support this task, we present <strong><span class="title-highlight">CommentaryTrack</span></strong>, a benchmark spanning basketball, football, Formula&nbsp;1, and League of Legends, with 322 videos, 249,541 frames, and 2,049 commentary-based target-reference events.
+                <strong><span class="title-highlight">CommentaryTrack</span></strong> links word-level speech timestamps to target identities and provides bounding boxes, segmentation masks, and visibility annotations.
+                We further introduce a streaming evaluation protocol that jointly assesses target-switch accuracy and latency, visual localization, and tracking quality, measuring switching delay from annotated word-end timestamps.
+                Finally, we establish a modular baseline combining streaming speech recognition, commentary-to-entity grounding, and visual tracking.
+                By linking broadcast commentary to time-aligned target annotations, <strong><span class="title-highlight">CommentaryTrack</span></strong> establishes a foundation for studying not only what to track, but also when to switch targets in streaming video.
+                The dataset, evaluation toolkit, and baseline code will be released.
+              </p>
+            </div>
+          </div>
+        </div>
+        <figure class="paper-figure" id="fig-abstract">
+          <a href="static/images/abstract_commentary_4_cropped.pdf" aria-label="CommentaryTrack task and benchmark overview (PDF)">
+            <img src="static/images/abstract_commentary_4_cropped.png" alt="CommentaryTrack task and benchmark overview" width="2400" height="1351" decoding="async">
+          </a>
+          <figcaption class="overview-caption">
+            <strong>From sound to sight: Commentary guides the gaze.</strong>
+            Streaming commentary guides target selection across
+            <span class="sport-nba">NBA basketball</span>, <span class="sport-world-cup">World Cup football</span>,
+            <span class="sport-f1">Formula&nbsp;1</span>, and <span class="sport-lol">League of Legends Worlds</span>.
+            Target identities persist across cuts and reappearances. Displayed transcripts are illustrative. Streaming audio is the sole speech input.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero" id="section-dataset">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Dataset</h2>
+        <figure class="paper-figure" id="fig-dataset-characteristics">
+          <a href="static/images/commentarytrack_distributions_cropped.pdf" aria-label="Four distributions of target switches, commentary length, revisits, and absences (PDF)">
+            <img src="static/images/commentarytrack_distributions_cropped.png" alt="Four distributions of target switches, commentary length, revisits, and absences" width="2400" height="569" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Distribution of key characteristics in CommentaryTrack.</strong> (a) 35.2% of measured inter-switch intervals are shorter than 2 seconds. (b) 69.9% of football intervals contain at most five words; 50.0% of LoL intervals contain at least eleven. (c) 30.6% of F1 clips contain at least four revisits. (d) 28.9% of LoL absences last at least four seconds. Bars show within-domain percentages; dashed lines with diamonds show pooled distributions.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero" id="section-method">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <figure class="paper-figure" id="fig-cgot-framework">
+          <a href="static/images/pipeline_cropped.pdf" aria-label="Streaming audio and video pipeline for target selection, grounding, and tracking (PDF)">
+            <img src="static/images/pipeline_cropped.png" alt="Streaming audio and video pipeline for target selection, grounding, and tracking" width="2400" height="1277" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Overview of the CommentaryTrack baseline framework.</strong> Streaming ASR and roster matching request identities. Domain-specific detectors and OC-SORT supply candidates. FoundPlayer fuses reference and track-history evidence; CommentaryTracker verifies and reacquires targets across cuts. The identity persists when no reliable box is available.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero" id="section-results">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Visualization Results</h2>
+        <figure class="paper-figure visualization-group" id="fig-supp-football-samples">
+          <figure class="visualization-example">
+            <img src="static/images/visualization/football1.jpg" alt="2018 FIFA World Cup, Group B: Portugal vs. Spain, Second Half." width="4713" height="1167" loading="lazy" decoding="async">
+            <figcaption>2018 FIFA World Cup, Group B: Portugal vs. Spain, Second Half.</figcaption>
+          </figure>
+          <figure class="visualization-example">
+            <img src="static/images/visualization/football2.jpg" alt="2026 FIFA World Cup, Round of 16: Brazil vs. Norway, First Half." width="4716" height="1171" loading="lazy" decoding="async">
+            <figcaption>2026 FIFA World Cup, Round of 16: Brazil vs. Norway, First Half.</figcaption>
+          </figure>
+          <figcaption><strong>FIFA World Cup broadcast examples.</strong> Commentary identifies players amid different match views. Highlighted words should be read with the reference-event timing rules, not as standalone switch-time labels.</figcaption>
+        </figure>
+
+        <figure class="paper-figure visualization-group" id="fig-supp-f1-samples">
+          <figure class="visualization-example">
+            <img src="static/images/visualization/f1_1.jpg" alt="2026 Formula 1 Chinese Grand Prix, Race Excerpts." width="4713" height="1176" loading="lazy" decoding="async">
+            <figcaption>2026 Formula 1 Chinese Grand Prix, Race Excerpts.</figcaption>
+          </figure>
+          <figure class="visualization-example">
+            <img src="static/images/visualization/f1_2.jpg" alt="2025 Formula 1 Chinese Grand Prix, Race Excerpts." width="4713" height="1195" loading="lazy" decoding="async">
+            <figcaption>2025 Formula 1 Chinese Grand Prix, Race Excerpts.</figcaption>
+          </figure>
+          <figcaption><strong>Formula 1 broadcast examples.</strong> Selected frames from two Chinese Grands Prix show the cross-modal mapping from spoken driver names to cars.</figcaption>
+        </figure>
+
+        <figure class="paper-figure visualization-group" id="fig-supp-lol-samples">
+          <figure class="visualization-example">
+            <img src="static/images/visualization/lol_1.jpg" alt="2019 League of Legends World Championship (Worlds S9), Final Game 3: FunPlus Phoenix (FPX) vs. G2 Esports." width="4713" height="1174" loading="lazy" decoding="async">
+            <figcaption>2019 League of Legends World Championship (Worlds S9), Final Game 3: FunPlus Phoenix (FPX) vs. G2 Esports.</figcaption>
+          </figure>
+          <figure class="visualization-example">
+            <img src="static/images/visualization/lol_2.jpg" alt="2021 League of Legends World Championship (Worlds S11), Final Game 1: EDward Gaming (EDG) vs. DWG KIA (DK)." width="4713" height="1179" loading="lazy" decoding="async">
+            <figcaption>2021 League of Legends World Championship (Worlds S11), Final Game 1: EDward Gaming (EDG) vs. DWG KIA (DK).</figcaption>
+          </figure>
+          <figcaption><strong>League of Legends broadcast examples.</strong> Finals excerpts illustrate commentary references to match-specific player&ndash;champion identities.</figcaption>
+        </figure>
+
+        <blockquote class="closing-quote">
+          <p><em>&ldquo;At this moment, silence speaks louder than sound.&rdquo;</em></p>
+          <footer>&mdash; Bai Juyi, <cite>Song of the Pipa</cite></footer>
+        </blockquote>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8 content">
+          Page adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>.
+          Template adaptation licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
