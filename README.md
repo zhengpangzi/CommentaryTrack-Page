@@ -1,5 +1,7 @@
 # CommentaryTrack GitHub Pages
 
+[CommentaryTrack: A Benchmark for Target Switching in Streaming Commentary-Guided Object Tracking](https://zhengpangzi.github.io/CommentaryTrack-Page/)
+
 此目录直接使用本地 `Fast-SAM-3D-Body-Page-main` 模板的 Bulma 样式、项目页 CSS 和粒子背景。页面章节与资源入口已换成 CommentaryTrack 的可编辑框架。
 
 ## 填写内容
